@@ -1,0 +1,158 @@
+/* Stil nastavničke stranice */
+:root {
+  --glavna: #1F4E8C;
+  --glavna-tamna: #0F2E57;
+  --aktivna: #2E5E9E;
+  --rub: #C9D1DB;
+  --svijetla: #F3F5F8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #E9EDF2;
+  color: #222222;
+  font-family: "Segoe UI", "Source Sans 3", Verdana, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 24px 12px;
+}
+
+a { color: var(--glavna); }
+a:hover { color: var(--glavna-tamna); }
+
+.okvir {
+  max-width: 980px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border: 1px solid var(--rub);
+}
+
+/* Zaglavlje */
+.zaglavlje {
+  background: var(--glavna);
+  color: #FFFFFF;
+  padding: 28px 28px 24px;
+  text-align: center;
+}
+.zaglavlje .naslov { font-size: 30px; font-weight: 700; line-height: 1.2; }
+.zaglavlje .podnaslov { font-size: 16px; margin-top: 4px; color: #DCE6F2; }
+
+/* Izbornik */
+.izbornik {
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--svijetla);
+  border-bottom: 1px solid var(--rub);
+  font-weight: 600;
+  font-size: 15px;
+}
+.izbornik a {
+  padding: 12px 18px;
+  color: #1F2937;
+  text-decoration: none;
+  border-right: 1px solid #DDE2E8;
+}
+.izbornik a:hover { background: #E4E9F0; color: #111111; }
+.izbornik a.aktivan { background: var(--aktivna); color: #FFFFFF; }
+
+/* Sadržaj */
+.sadrzaj { padding: 28px; max-width: 820px; }
+.sadrzaj h1 { margin: 0 0 14px; font-size: 26px; color: var(--glavna); line-height: 1.25; }
+.sadrzaj h2 { margin: 24px 0 8px; font-size: 20px; color: var(--glavna); }
+.sadrzaj p { margin: 0 0 14px; }
+.sadrzaj ul, .sadrzaj ol { margin: 0 0 14px; padding-left: 22px; }
+.sadrzaj li { margin-bottom: 4px; }
+
+.napomena { padding: 12px 16px; background: #FFF8E1; border: 1px solid #F0D68A; }
+.potpis { font-style: italic; color: #4B5563; }
+.email { font-size: 20px; font-weight: 600; }
+.prazno { color: #6B7280; font-style: italic; }
+
+.novo {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  font-style: normal;
+  color: #FFFFFF;
+  background: #B91C1C;
+  padding: 1px 7px;
+  border-radius: 99px;
+  vertical-align: middle;
+  line-height: 1.6;
+}
+
+/* Popis materijala */
+.cjelina { margin-bottom: 26px; }
+.cjelina h2 { padding-bottom: 6px; border-bottom: 2px solid var(--svijetla); }
+.popis { list-style: none; padding: 0 !important; margin: 0; }
+.materijal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid #E1E6EC;
+  margin-bottom: 8px !important;
+}
+.materijal:hover { background: #FAFBFC; }
+.materijal .info { flex: 1 1 260px; min-width: 0; }
+.materijal .ime { font-weight: 600; font-size: 16px; text-decoration: none; }
+.materijal .ime:hover { text-decoration: underline; }
+.materijal .meta { font-size: 13px; color: #555555; }
+
+.vrsta {
+  width: 52px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex: none;
+  background: #E5E7EB;
+  color: #374151;
+}
+.v-pdf   { background: #FEE2E2; color: #B91C1C; }
+.v-word  { background: #DBEAFE; color: #1D4ED8; }
+.v-ppt   { background: #FFEDD5; color: #C2410C; }
+.v-excel { background: #DCFCE7; color: #15803D; }
+.v-zip   { background: #FEF9C3; color: #854D0E; }
+.v-slika { background: #F3E8FF; color: #7E22CE; }
+.v-video { background: #FCE7F3; color: #BE185D; }
+.v-link  { background: #E0F2FE; color: #0369A1; }
+
+.gumb {
+  flex: none;
+  padding: 8px 16px;
+  background: var(--glavna);
+  color: #FFFFFF !important;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+.gumb:hover { background: var(--glavna-tamna); }
+.gumb.sporedni { background: #FFFFFF; color: var(--glavna) !important; border: 1px solid var(--glavna); }
+.gumb.sporedni:hover { background: #EEF3F9; }
+
+/* Podnožje */
+.podnozje {
+  border-top: 1px solid var(--rub);
+  background: var(--svijetla);
+  padding: 14px 28px;
+  font-size: 13px;
+  color: #555555;
+  text-align: center;
+}
+
+/* Mobitel */
+@media (max-width: 600px) {
+  body { padding: 0; }
+  .okvir { border: 0; }
+  .zaglavlje { padding: 20px 16px; }
+  .zaglavlje .naslov { font-size: 23px; }
+  .izbornik a { padding: 10px 12px; font-size: 14px; }
+  .sadrzaj { padding: 20px 16px; }
+  .gumb { width: 100%; text-align: center; }
+}
