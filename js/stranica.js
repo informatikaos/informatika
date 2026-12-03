@@ -63,6 +63,52 @@
   document.title = predmet + ' – ' + ime;
 
   if (stranica === 'razred') prikaziRazred();
+  if (stranica === 'pocetna' && P.pocetna && String(P.pocetna).trim()) prikaziPocetnu(String(P.pocetna));
+
+  // Pretvara jednostavne oznake iz aplikacije u HTML:
+  // # naslov, ## podnaslov, - popis, 1. popis, > okvir, **podebljano**, *kurziv*, [tekst](adresa)
+  function unutarRetka(t) {
+    var h = esc(t);
+    h = h.replace(/\{ime\}/g, esc(ime)).replace(/\{predmet\}/g, esc(predmet))
+         .replace(/\{skola\}/g, esc(skola)).replace(/\{novo\}/g, '<span class="novo">NOVO</span>');
+    h = h.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    h = h.replace(/\*(.+?)\*/g, '<i>$1</i>');
+    h = h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, tekst, adr) {
+      var a = adr.replace(/&amp;/g, '&');
+      if (!/^(https?:\/\/|mailto:|[\w\-.\/]+\.html(\?[^"<>]*)?$)/i.test(a)) a = 'https://' + a;
+      var vanjska = /^https?:/i.test(a);
+      return '<a href="' + esc(a) + '"' + (vanjska ? ' target="_blank" rel="noopener"' : '') + '>' + tekst + '</a>';
+    });
+    return h;
+  }
+
+  function prikaziPocetnu(tekst) {
+    var redovi = tekst.replace(/\r\n/g, '\n').split('\n');
+    var html = '', popis = null, odlomak = [];
+    function zatvori() {
+      if (odlomak.length) { html += '<p>' + odlomak.join('<br>') + '</p>'; odlomak = []; }
+      if (popis) { html += '</' + popis + '>'; popis = null; }
+    }
+    redovi.forEach(function (red) {
+      var m;
+      if (!red.trim()) { zatvori(); return; }
+      if ((m = /^##\s+(.*)$/.exec(red))) { zatvori(); html += '<h2>' + unutarRetka(m[1]) + '</h2>'; return; }
+      if ((m = /^#\s+(.*)$/.exec(red))) { zatvori(); html += '<h1>' + unutarRetka(m[1]) + '</h1>'; return; }
+      if ((m = /^>\s?(.*)$/.exec(red))) { zatvori(); html += '<p class="napomena">' + unutarRetka(m[1]) + '</p>'; return; }
+      var ul = /^[-•]\s+(.*)$/.exec(red), ol = /^\d+\.\s+(.*)$/.exec(red);
+      if (ul || ol) {
+        var vrsta = ul ? 'ul' : 'ol';
+        if (odlomak.length) { html += '<p>' + odlomak.join('<br>') + '</p>'; odlomak = []; }
+        if (popis !== vrsta) { if (popis) html += '</' + popis + '>'; html += '<' + vrsta + '>'; popis = vrsta; }
+        html += '<li>' + unutarRetka((ul || ol)[1]) + '</li>';
+        return;
+      }
+      if (popis) { html += '</' + popis + '>'; popis = null; }
+      odlomak.push(unutarRetka(red));
+    });
+    zatvori();
+    document.getElementById('sadrzaj').innerHTML = html;
+  }
 
   function datumIz(s) {
     var d = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || '');
