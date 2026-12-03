@@ -25,7 +25,7 @@
   // Zaglavlje
   document.getElementById('zaglavlje').innerHTML =
     '<div class="naslov">' + esc(predmet.toLocaleUpperCase('hr')) + '</div>' +
-    '<div class="podnaslov">Materijali za učenike 5. – 8. razreda i izbornu nastavu · ' + esc(skola) + '</div>';
+    '<div class="podnaslov">Materijali za učenike 5. – 8. razreda i izbornu nastavu</div>';
 
   // Izbornik
   var linkovi = [{ href: 'index.html', tekst: 'Početna', aktivan: stranica === 'pocetna' }];
