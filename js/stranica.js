@@ -36,7 +36,6 @@
       aktivan: stranica === 'razred' && odabraniRazred === String(r.id)
     });
   });
-  linkovi.push({ href: 'kontakt.html', tekst: 'Kontakt', aktivan: stranica === 'kontakt' });
   document.getElementById('izbornik').innerHTML = linkovi.map(function (l) {
     return '<a href="' + esc(l.href) + '"' + (l.aktivan ? ' class="aktivan"' : '') + '>' + esc(l.tekst) + '</a>';
   }).join('');
