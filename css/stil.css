@@ -85,6 +85,7 @@ a:hover { color: var(--glavna-tamna); }
 
 /* Popis materijala */
 .cjelina { margin-bottom: 26px; }
+.cjelina + .cjelina { border-top: 3px solid #000000; padding-top: 22px; margin-top: 30px; }
 .cjelina h2 { padding-bottom: 6px; border-bottom: 2px solid var(--svijetla); }
 .popis { list-style: none; padding: 0 !important; margin: 0; }
 .materijal {
