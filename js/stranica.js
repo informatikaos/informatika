@@ -158,7 +158,7 @@
           var jeLink = !!x.link;
           var href = jeLink ? sigurnaPoveznica(x.link)
             : String(x.datoteka || '').split('/').map(encodeURIComponent).join('/');
-          var meta = [x.opis, formatDatum(x.datum), x.velicina].filter(function (v) { return v; });
+          var meta = [x.opis, x.velicina].filter(function (v) { return v; });
           html += '<li class="materijal">' +
             '<span class="vrsta v-' + klasaVrste(x.vrsta) + '">' + esc(x.vrsta || 'DAT.') + '</span>' +
             '<div class="info">' +
