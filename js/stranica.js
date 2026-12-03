@@ -24,7 +24,7 @@
 
   // Zaglavlje
   document.getElementById('zaglavlje').innerHTML =
-    '<div class="naslov">' + esc(ime) + ' – ' + esc(predmet) + '</div>' +
+    '<div class="naslov">' + esc(predmet.toLocaleUpperCase('hr')) + '</div>' +
     '<div class="podnaslov">Materijali za učenike 5. – 8. razreda i izbornu nastavu · ' + esc(skola) + '</div>';
 
   // Izbornik
@@ -43,7 +43,7 @@
 
   // Podnožje
   document.getElementById('podnozje').innerHTML =
-    '© ' + new Date().getFullYear() + ' ' + esc(ime) + ' · ' + esc(skola);
+    esc(predmet);
 
   // Polja u tekstu
   [].forEach.call(document.querySelectorAll('[data-polje]'), function (el) {
